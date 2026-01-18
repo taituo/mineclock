@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'VT323', 'Courier New', monospace;
+  background: #5d8a3e;
+  min-height: 100vh;
+  image-rendering: pixelated;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #c6c6c6;
+  min-height: 100vh;
+  border: 8px solid #555;
+  border-top-color: #fff;
+  border-left-color: #fff;
+}
+
+.nav {
+  display: flex;
+  background: #8b8b8b;
+  border-bottom: 4px solid #373737;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 16px 8px;
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  font-weight: normal;
+  border: 4px solid;
+  border-color: #fff #555 #555 #fff;
+  cursor: pointer;
+  background: #8b8b8b;
+  color: #222;
+}
+
+.nav-btn:hover { background: #9b9b9b; }
+
+.nav-btn.active {
+  background: #7cb342;
+  border-color: #9ccc65 #558b2f #558b2f #9ccc65;
+  color: #fff;
+  text-shadow: 2px 2px 0 #33691e;
+}
+
+.page {
+  padding: 24px;
+}
+
+/* KELLO */
+.clock-area {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.clock-wrapper {
+  width: min(600px, 90vw);
+  height: min(600px, 90vw);
+  flex: 0 0 auto;
+  background: #3a3a3a;
+  border: 8px solid;
+  border-color: #555 #fff #fff #555;
+  padding: 16px;
+}
+
+.clock-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.clock-face { fill: #f5f0dc; stroke: #3a3a3a; stroke-width: 3; }
+.tick-hour { stroke: #3a3a3a; stroke-width: 1.5; }
+.tick-min { stroke: #8a8a7a; stroke-width: 0.5; }
+
+.clock-number {
+  font-size: 9px;
+  font-weight: bold;
+  font-family: 'VT323', monospace;
+  fill: #222;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.hand {
+  stroke-linecap: square;
+  transform-origin: 50px 50px;
+  transition: transform 0.1s linear;
+  cursor: grab;
+}
+
+.hand-hour { stroke: #222; stroke-width: 4; }
+.hand-minute { stroke: #444; stroke-width: 2.5; }
+.hand.highlight { stroke: #c00; }
+.clock-center { fill: #222; }
+
+/* Info */
+.info-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.digital-display {
+  background: #111;
+  color: #5f5;
+  font-family: 'VT323', monospace;
+  font-size: 80px;
+  padding: 20px 36px;
+  text-align: center;
+  border: 4px solid;
+  border-color: #555 #fff #fff #555;
+  text-shadow: 0 0 15px #5f5;
+}
+
+.time-period {
+  font-size: 28px;
+  color: #afa;
+  margin-top: 8px;
+}
+
+.delta-panel {
+  background: #8b8b8b;
+  border: 4px solid;
+  border-color: #555 #fff #fff #555;
+  padding: 20px;
+  min-width: 260px;
+}
+
+.delta-label { font-size: 20px; color: #333; }
+.delta-value { font-size: 36px; color: #111; }
+
+.delta-change {
+  font-size: 32px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  display: inline-block;
+  border: 3px solid;
+}
+
+.delta-change.positive { 
+  background: #7cb342; color: #fff; 
+  border-color: #9ccc65 #558b2f #558b2f #9ccc65;
+}
+.delta-change.negative { 
+  background: #c62828; color: #fff; 
+  border-color: #ef5350 #8e0000 #8e0000 #ef5350;
+}
+
+.delta-verbose { font-size: 20px; color: #222; margin-top: 12px; line-height: 1.5; }
+.animating-label { color: #ff0; font-size: 24px; }
+
+/* Napit */
+.time-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.time-btn {
+  padding: 14px 22px;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  border: 4px solid;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.time-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.time-btn.minus {
+  background: #c62828;
+  border-color: #ef5350 #8e0000 #8e0000 #ef5350;
+}
+
+.time-btn.plus {
+  background: #7cb342;
+  border-color: #9ccc65 #558b2f #558b2f #9ccc65;
+}
+
+.time-btn:not(:disabled):hover { filter: brightness(1.15); }
+
+/* Popup/Modal - Minecraft style */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.popup-box {
+  background: #c6c6c6;
+  border: 8px solid;
+  border-color: #fff #555 #555 #fff;
+  padding: 32px;
+  max-width: 550px;
+  font-size: 22px;
+  line-height: 1.6;
+  color: #222;
+  text-align: center;
+}
+
+.popup-box h3 {
+  color: #558b2f;
+  margin-bottom: 16px;
+  font-size: 32px;
+}
+
+.popup-box p {
+  margin: 12px 0;
+}
+
+/* Historia */
+.history-log {
+  background: #8b8b8b;
+  border: 4px solid;
+  border-color: #555 #fff #fff #555;
+  padding: 16px;
+  max-height: 180px;
+  overflow-y: auto;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.history-title { font-size: 22px; color: #222; margin-bottom: 12px; }
+
+.history-item {
+  padding: 10px;
+  background: #9b9b9b;
+  margin-bottom: 6px;
+  font-size: 20px;
+  color: #111;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 2px solid;
+  border-color: #bbb #777 #777 #bbb;
+}
+
+.history-delta.positive { color: #2e7d32; }
+.history-delta.negative { color: #c62828; }
+
+/* Vinkit */
+.tips {
+  margin-top: 20px;
+  text-align: center;
+  color: #222;
+  font-size: 22px;
+}
+
+.tips p { margin: 6px 0; }

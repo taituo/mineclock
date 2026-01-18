@@ -1,0 +1,82 @@
+import type { LessonStep } from '../types'
+
+// spec §6.1 - opetuksen vaiheet
+export const lessonSteps: LessonStep[] = [
+  {
+    id: 0,
+    title: 'Tervetuloa',
+    instruction: 'Hei Lauri 👋\n\nTänään opetellaan kelloa.\nTässä kellossa on iso viisari ja pieni viisari.',
+    allowMinute: false,
+    allowHour: false,
+    successMessage: '',
+  },
+  {
+    id: 1,
+    title: 'Iso viisari',
+    instruction: 'Klikkaa isoa viisaria (pitkä viisari).',
+    highlightHand: 'minute',
+    allowMinute: true,
+    allowHour: false,
+    checkCondition: () => true, // Mikä tahansa klikkaus riittää
+    successMessage: 'Hienoa! Iso viisari näyttää minuutit.',
+  },
+  {
+    id: 2,
+    title: '5 minuutin hypyt',
+    instruction: 'Kun iso viisari menee seuraavaan numeroon, aikaa on kulunut 5 minuuttia.\n\nVedä iso viisari numeroon 1.',
+    highlightSectors: [1],
+    targetTime: 5,
+    allowMinute: true,
+    allowHour: false,
+    checkCondition: (t) => t % 60 === 5,
+    successMessage: 'Se on 5 minuuttia! 🎉',
+  },
+  {
+    id: 3,
+    title: '10 minuuttia',
+    instruction: 'Vedä iso viisari numeroon 2 (10 min).',
+    highlightSectors: [2],
+    allowMinute: true,
+    allowHour: false,
+    checkCondition: (t) => t % 60 === 10,
+    successMessage: 'Hyvä! 10 minuuttia!',
+  },
+  {
+    id: 4,
+    title: '15 minuuttia (vartti)',
+    instruction: 'Vedä iso viisari numeroon 3 (15 min).',
+    highlightSectors: [3],
+    allowMinute: true,
+    allowHour: false,
+    checkCondition: (t) => t % 60 === 15,
+    successMessage: 'Hyvä! 15 minuuttia on vartti! ⭐',
+  },
+  {
+    id: 5,
+    title: 'Pieni viisari',
+    instruction: 'Pieni viisari näyttää tunnin.\n\nVedä pieni viisari kolmeen.',
+    highlightHand: 'hour',
+    allowMinute: false,
+    allowHour: true,
+    checkCondition: (t) => Math.floor(t / 60) % 12 === 3,
+    successMessage: 'Hienoa! Nyt kello on 3:00. 🎉',
+  },
+  {
+    id: 6,
+    title: 'Ajan siirtäminen',
+    instruction: 'Kun otat viisarin kiinni ja siirrät, laskuri kertoo paljonko siirsit.\n\nOta iso viisari kiinni ja siirrä 60 minuuttia eteenpäin (täysi kierros).',
+    allowMinute: true,
+    allowHour: false,
+    checkCondition: (_, startT) => startT !== null,
+    successMessage: 'Olet siirtänyt kelloa 60 minuuttia. Se on 1 tunti! 🎉',
+  },
+  {
+    id: 7,
+    title: 'Tehtävä: 16:40 → 19:00',
+    instruction: 'Tehdään tärkeä tehtävä!\n\nSiirrä kello aikaan 19:00.\n(Aloitusaika on 16:40)',
+    allowMinute: true,
+    allowHour: true,
+    checkCondition: (t) => t === 19 * 60, // 19:00 = 1140
+    successMessage: 'Jes! Kulunut aika on 2 h 20 min! 🏆',
+  },
+]
